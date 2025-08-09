@@ -1,8 +1,7 @@
 package org.test;
 
-import org.test.reservation.interfaces.Menu;
-import org.test.reservation.models.SeatState;
-import org.test.reservation.useCases.*;
+import org.test.reservation.Reservation;
+import org.test.ticket.Ticket;
 
 import java.util.Scanner;
 import java.util.logging.Logger;
@@ -15,31 +14,16 @@ public class Main {
     public static void main(String[] args) {
 
         try {
-
-            int numberRows = 10;
-            int numberColumns = 10;
-            System.out.println();
-
-            String[][] matrix = SeatMatrixMap.buildInitialSeatMatrix(SeatState.FREE.getState(), numberRows, numberColumns);
-            SeatsList.buildSeatsReservation(SeatState.FREE, numberRows, numberColumns);
-
-            Menu menuReservation = new MenuReservation();
-            SeatReservation reservation = new SeatReservation();
-            CancelReservation cancelReservation = new CancelReservation();
-            menuReservation.show();
-            int optionSelected = scanner.nextInt();
-            while (optionSelected != 4) {
-                if(optionSelected == 1) {
-                    reservation.reserve(receiveCode());
-                    matrix = SeatMatrixMap.buildSeatMatrix(SeatsList.getSeats());
-                }
-                if(optionSelected == 3) PrintSeatsMap.print(matrix);
-                if(optionSelected == 2) {
-                    cancelReservation.cancelSeatReservation(receiveCode());
-                    matrix = SeatMatrixMap.buildSeatMatrix(SeatsList.getSeats());
-                }
-                menuReservation.show();
-                optionSelected = scanner.nextInt();
+            LauncherContext launcherContext = null;
+            while (true) {
+                menu();
+                System.out.print("Selected option: ");
+                int optionSelected = scanner.nextInt();
+                if(optionSelected == 1) launcherContext = new LauncherContext(new Reservation());
+                else if (optionSelected == 2) launcherContext = new LauncherContext(new Ticket());
+                else if (optionSelected == 3) break;
+                assert launcherContext != null;
+                launcherContext.launcher().run();
                 System.out.println();
             }
 
@@ -48,8 +32,11 @@ public class Main {
         }
     }
 
-    public static String receiveCode() {
-        System.out.print("typing the seat code: ");
-        return scanner.next();
+    public static void menu() {
+        System.out.println("Welcome to main menu");
+        System.out.println();
+        System.out.println("1. Reservation Menu");
+        System.out.println("2. ticket Menu");
+        System.out.println("3. finish");
     }
 }
