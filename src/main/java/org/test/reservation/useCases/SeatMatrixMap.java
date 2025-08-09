@@ -1,6 +1,6 @@
-package org.test.useCases;
+package org.test.reservation.useCases;
 
-import org.test.models.Seat;
+import org.test.reservation.models.Seat;
 
 public class SeatMatrixMap {
 

@@ -1,6 +1,6 @@
-package org.test.useCases;
+package org.test.reservation.useCases;
 
-import org.test.interfaces.Menu;
+import org.test.reservation.interfaces.Menu;
 
 public class MenuReservation implements Menu {
 

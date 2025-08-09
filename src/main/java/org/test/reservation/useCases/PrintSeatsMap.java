@@ -1,4 +1,4 @@
-package org.test.useCases;
+package org.test.reservation.useCases;
 
 public class PrintSeatsMap {
 

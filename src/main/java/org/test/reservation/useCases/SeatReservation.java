@@ -1,8 +1,9 @@
-package org.test.useCases;
+package org.test.reservation.useCases;
 
-import org.test.exceptions.SeatStateBusyException;
-import org.test.models.Seat;
-import org.test.models.SeatState;
+import org.test.reservation.exceptions.SeatStateBusyException;
+import org.test.reservation.models.Seat;
+import org.test.reservation.models.SeatState;
+import org.test.ColorTextFormat;
 
 public class SeatReservation {
 

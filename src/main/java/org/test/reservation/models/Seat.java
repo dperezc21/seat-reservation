@@ -1,4 +1,4 @@
-package org.test.models;
+package org.test.reservation.models;
 
 public class Seat {
 

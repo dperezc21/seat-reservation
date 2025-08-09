@@ -1,8 +1,8 @@
 package org.test;
 
-import org.test.interfaces.Menu;
-import org.test.models.SeatState;
-import org.test.useCases.*;
+import org.test.reservation.interfaces.Menu;
+import org.test.reservation.models.SeatState;
+import org.test.reservation.useCases.*;
 
 import java.util.Scanner;
 import java.util.logging.Logger;
@@ -10,8 +10,8 @@ import java.util.logging.Logger;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    private static Logger logger = Logger.getLogger(Main.class.getName());
-    private static Scanner scanner = new Scanner(System.in);
+    private final static Logger logger = Logger.getLogger(Main.class.getName());
+    private final static Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) {
 
         try {
