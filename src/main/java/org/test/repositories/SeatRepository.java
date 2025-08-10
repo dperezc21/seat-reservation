@@ -1,5 +1,5 @@
 package org.test.repositories;
 
-public interface Launcher {
+public interface SeatRepository {
     void run();
 }
