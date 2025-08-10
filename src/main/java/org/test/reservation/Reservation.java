@@ -1,5 +1,6 @@
 package org.test.reservation;
 
+import org.test.ScannerSingleton;
 import org.test.repositories.Launcher;
 import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;
@@ -9,7 +10,7 @@ import org.test.reservation.useCases.*;
 import java.util.Scanner;
 
 public class Reservation implements Launcher {
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = ScannerSingleton.getInstance().getScanner();
     private final Menu menuReservation = new MenuReservation();
     private final SeatReservation reservation = new SeatReservation();
     private final CancelReservation cancelReservation = new CancelReservation();
