@@ -7,6 +7,8 @@ import org.test.ColorTextFormat;
 
 public class SeatReservation {
 
+    private static Seat seatReserved = null;
+
     public void reserve(String code) {
         try {
             Seat[][] matrix = SeatsList.getSeats();
@@ -17,6 +19,7 @@ public class SeatReservation {
                         throw new SeatStateBusyException("seat busy, try again");
                     if(seatCurrent.getIdentifier().equals(code)) {
                         SeatsList.getSeats()[i][j].setState(SeatState.OCCUPIED);
+                        seatReserved = SeatsList.getSeats()[i][j];
                         break;
                     }
                 }
@@ -24,5 +27,9 @@ public class SeatReservation {
         } catch (SeatStateBusyException e) {
             System.out.println(ColorTextFormat.redColor(e.getMessage()));
         }
+    }
+
+    public static Seat getSeatReserved() {
+        return seatReserved;
     }
 }

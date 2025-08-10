@@ -1,11 +1,13 @@
 package org.test.reservation;
 
 import org.test.ScannerSingleton;
+import org.test.SeatStrategyContext;
 import org.test.repositories.SeatRepository;
 import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
 import org.test.reservation.useCases.*;
+import org.test.ticket.userCases.GenerateTicket;
 
 import java.util.Scanner;
 
@@ -29,7 +31,10 @@ public class Reservation implements SeatRepository {
         menuReservation.show();
         int optionSelected = scanner.nextInt();
         while (optionSelected != 4) {
-            if(optionSelected == 1) this.optionReserve();
+            if(optionSelected == 1) {
+                this.optionReserve();
+                new SeatStrategyContext(new GenerateTicket()).seatRepository().run();
+            }
             if(optionSelected == 2) this.optionCancelReserve();
             if(optionSelected == 3) PrintSeatsMap.print(matrix);
             menuReservation.show();
