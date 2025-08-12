@@ -1,7 +1,6 @@
 package org.test;
 
 import org.test.reservation.Reservation;
-import org.test.utils.SeatStrategyContext;
 
 import java.util.logging.Logger;
 
@@ -13,8 +12,8 @@ public class Main {
     public static void main(String[] args) {
 
         try {
-            SeatStrategyContext seatStrategyContext = new SeatStrategyContext(new Reservation());
-            seatStrategyContext.seatRepository().run();
+            Reservation reservation = new Reservation();
+            reservation.reserve();
 
         } catch (Exception e) {
             logger.info(e.getMessage());

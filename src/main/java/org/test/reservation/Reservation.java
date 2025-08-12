@@ -1,17 +1,16 @@
 package org.test.reservation;
 
-import org.test.utils.ScannerSingleton;
-import org.test.utils.SeatStrategyContext;
-import org.test.repositories.SeatRepository;
+import org.test.reservation.exceptions.SeatReservedException;
 import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
 import org.test.reservation.useCases.*;
 import org.test.ticket.userCases.GenerateTicket;
+import org.test.utils.ScannerSingleton;
 
 import java.util.Scanner;
 
-public class Reservation implements SeatRepository {
+public class Reservation {
     private final Scanner scanner = ScannerSingleton.getInstance().getScanner();
     private final Menu menuReservation = new MenuReservation();
     private final SeatReservation reservation = new SeatReservation();
@@ -25,16 +24,15 @@ public class Reservation implements SeatRepository {
         SeatsList.buildSeatsReservation(SeatState.FREE, numberRows, numberColumns);
     }
 
-    @Override
-    public void run() {
+    public void reserve() throws SeatReservedException {
         System.out.println();
         menuReservation.show();
-        SeatRepository generateTicket = new SeatStrategyContext(new GenerateTicket()).seatRepository();
+        GenerateTicket generateTicket = new GenerateTicket();
         int optionSelected = scanner.nextInt();
         while (optionSelected != 4) {
             if(optionSelected == 1) {
                 this.optionReserve();
-                generateTicket.run();
+                generateTicket.generate();
             }
             if(optionSelected == 2) this.optionCancelReserve();
             if(optionSelected == 3) PrintSeatsMap.print(matrix);

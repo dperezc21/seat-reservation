@@ -9,8 +9,9 @@ public class MenuReservation implements Menu {
         System.out.println();
         System.out.println("1. Reserve a Seat");
         System.out.println("2. Cancel Reservation");
-        System.out.println("3. Show map");
-        System.out.println("4. Go Back");
+        System.out.println("3. Ticket List");
+        System.out.println("4. Show map");
+        System.out.println("5. Go Back");
         System.out.print("choice a option: ");
     }
 
