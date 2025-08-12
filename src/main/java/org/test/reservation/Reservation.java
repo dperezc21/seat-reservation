@@ -6,6 +6,7 @@ import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
 import org.test.reservation.useCases.*;
 import org.test.ticket.userCases.GenerateTicket;
+import org.test.utils.MenuReservationOptions;
 import org.test.utils.ScannerSingleton;
 
 import java.util.Scanner;
@@ -29,13 +30,13 @@ public class Reservation {
         menuReservation.show();
         GenerateTicket generateTicket = new GenerateTicket();
         int optionSelected = scanner.nextInt();
-        while (optionSelected != 4) {
-            if(optionSelected == 1) {
+        while (optionSelected != MenuReservationOptions.ZERO.getNumber()) {
+            if(optionSelected == MenuReservationOptions.ONE.getNumber()) {
                 this.optionReserve();
                 generateTicket.generate();
             }
-            if(optionSelected == 2) this.optionCancelReserve();
-            if(optionSelected == 3) PrintSeatsMap.print(matrix);
+            if(optionSelected == MenuReservationOptions.TWO.getNumber()) this.optionCancelReserve();
+            if(optionSelected == MenuReservationOptions.FOUR.getNumber()) PrintSeatsMap.print(matrix);
             menuReservation.show();
             optionSelected = scanner.nextInt();
             System.out.println();
