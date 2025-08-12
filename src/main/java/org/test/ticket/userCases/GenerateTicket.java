@@ -10,18 +10,20 @@ import java.util.Date;
 
 public class GenerateTicket {
 
-    private final Ticket ticket = new Ticket();
     private final PrintFormat<Ticket> printFormat = new PrintTicket();
+    private final TicketList ticketList = new TicketList();
 
     public GenerateTicket() {}
 
     public void generate() throws SeatReservedException {
+        Ticket ticket = new Ticket();
         Seat seatSelect = SeatReservation.getSeatReserved();
         if (seatSelect == null) throw new SeatReservedException("Seat Null: Error to generate ticket of seat reserved");
-        this.ticket.setDate(new Date());
-        this.ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
-        this.ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
-        printFormat.print(this.ticket);
+        ticket.setDate(new Date());
+        ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
+        ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
+        ticketList.addTicket(ticket);
+        printFormat.print(ticket);
     }
 
     private String getColumnOfSeat(String code) {

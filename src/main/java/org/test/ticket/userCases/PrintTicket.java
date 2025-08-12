@@ -14,7 +14,7 @@ public class PrintTicket implements PrintFormat<Ticket> {
         System.out.println(ColorTextFormat.greenColor("Ticket Info"));
 
         System.out.println("Row: "+ data.getRow());
-        System.out.println("chair:  "+ data.getColumn());
+        System.out.println("chair: "+ data.getColumn());
         System.out.println("Hour and Date: " + DateFormating.dateFormat("dd/MM/yyyy HH:mm:s",data.getDate()));
         System.out.println(ColorTextFormat.redColor("----------//----------"));
         System.out.println();

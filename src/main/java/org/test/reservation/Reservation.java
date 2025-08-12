@@ -5,10 +5,15 @@ import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
 import org.test.reservation.useCases.*;
+import org.test.ticket.models.Ticket;
 import org.test.ticket.userCases.GenerateTicket;
+import org.test.ticket.userCases.PrintTicketList;
+import org.test.ticket.userCases.TicketList;
+import org.test.utils.ColorTextFormat;
 import org.test.utils.MenuReservationOptions;
 import org.test.utils.ScannerSingleton;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Reservation {
@@ -16,6 +21,7 @@ public class Reservation {
     private final Menu menuReservation = new MenuReservation();
     private final SeatReservation reservation = new SeatReservation();
     private final CancelReservation cancelReservation = new CancelReservation();
+    private final PrintTicketList printTicketList = new PrintTicketList();
     private String[][] matrix;
 
     public Reservation() {
@@ -36,6 +42,7 @@ public class Reservation {
                 generateTicket.generate();
             }
             if(optionSelected == MenuReservationOptions.TWO.getNumber()) this.optionCancelReserve();
+            if(optionSelected == MenuReservationOptions.THREE.getNumber()) this.showTicketList();
             if(optionSelected == MenuReservationOptions.FOUR.getNumber()) PrintSeatsMap.print(matrix);
             menuReservation.show();
             optionSelected = scanner.nextInt();
@@ -60,5 +67,11 @@ public class Reservation {
 
     public void setNewMatrix(Seat[][] matrix) {
         this.matrix = SeatMatrixMap.buildSeatMatrix(matrix);
+    }
+
+    private void showTicketList() {
+        List<Ticket> list = TicketList.getTicketList();
+        if(list.isEmpty()) System.out.println(ColorTextFormat.redColor("Ticket List Empty"));
+        else this.printTicketList.printTickets(list);
     }
 }
