@@ -2,6 +2,7 @@ package org.test.ticket.userCases;
 
 import org.test.PrintFormat;
 import org.test.repositories.SeatRepository;
+import org.test.reservation.exceptions.SeatReservedException;
 import org.test.reservation.models.Seat;
 import org.test.reservation.useCases.SeatReservation;
 import org.test.ticket.models.Ticket;
@@ -15,8 +16,9 @@ public class GenerateTicket implements SeatRepository {
 
     public GenerateTicket() {}
 
-    public void generate() {
+    public void generate() throws SeatReservedException {
         Seat seatSelect = SeatReservation.getSeatReserved();
+        if (seatSelect == null) throw new SeatReservedException("seat Null: Error to generate ticket of seat reserved");
         this.ticket.setDate(new Date());
         this.ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
         this.ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
@@ -33,6 +35,10 @@ public class GenerateTicket implements SeatRepository {
 
     @Override
     public void run() {
-        this.generate();
+        try {
+            this.generate();
+        } catch (SeatReservedException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

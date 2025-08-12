@@ -29,11 +29,12 @@ public class Reservation implements SeatRepository {
     public void run() {
         System.out.println();
         menuReservation.show();
+        SeatRepository generateTicket = new SeatStrategyContext(new GenerateTicket()).seatRepository();
         int optionSelected = scanner.nextInt();
         while (optionSelected != 4) {
             if(optionSelected == 1) {
                 this.optionReserve();
-                new SeatStrategyContext(new GenerateTicket()).seatRepository().run();
+                generateTicket.run();
             }
             if(optionSelected == 2) this.optionCancelReserve();
             if(optionSelected == 3) PrintSeatsMap.print(matrix);
