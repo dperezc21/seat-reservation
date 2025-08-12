@@ -1,7 +1,7 @@
 package org.test.reservation;
 
-import org.test.ScannerSingleton;
-import org.test.SeatStrategyContext;
+import org.test.utils.ScannerSingleton;
+import org.test.utils.SeatStrategyContext;
 import org.test.repositories.SeatRepository;
 import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;

@@ -1,6 +1,6 @@
 package org.test.ticket.userCases;
 
-import org.test.PrintFormat;
+import org.test.utils.PrintFormat;
 import org.test.repositories.SeatRepository;
 import org.test.reservation.exceptions.SeatReservedException;
 import org.test.reservation.models.Seat;

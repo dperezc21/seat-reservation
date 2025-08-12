@@ -1,4 +1,4 @@
-package org.test;
+package org.test.utils;
 
 import java.util.Scanner;
 

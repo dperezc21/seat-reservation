@@ -1,6 +1,7 @@
 package org.test;
 
 import org.test.reservation.Reservation;
+import org.test.utils.SeatStrategyContext;
 
 import java.util.logging.Logger;
 

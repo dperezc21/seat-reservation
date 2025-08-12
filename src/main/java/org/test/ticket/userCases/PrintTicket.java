@@ -1,8 +1,8 @@
 package org.test.ticket.userCases;
 
-import org.test.ColorTextFormat;
-import org.test.DateFormating;
-import org.test.PrintFormat;
+import org.test.utils.ColorTextFormat;
+import org.test.utils.DateFormating;
+import org.test.utils.PrintFormat;
 import org.test.ticket.models.Ticket;
 
 public class PrintTicket implements PrintFormat<Ticket> {

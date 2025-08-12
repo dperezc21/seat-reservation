@@ -3,7 +3,7 @@ package org.test.reservation.useCases;
 import org.test.reservation.exceptions.SeatStateBusyException;
 import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
-import org.test.ColorTextFormat;
+import org.test.utils.ColorTextFormat;
 
 public class SeatReservation {
 
