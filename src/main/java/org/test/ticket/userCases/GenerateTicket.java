@@ -5,6 +5,7 @@ import org.test.reservation.models.Seat;
 import org.test.reservation.useCases.SeatReservation;
 import org.test.ticket.models.Ticket;
 import org.test.utils.PrintFormat;
+import org.test.utils.ThreadSleep;
 
 import java.util.Date;
 
@@ -24,6 +25,7 @@ public class GenerateTicket {
         ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
         ticketList.addTicket(ticket);
         printFormat.print(ticket);
+        ThreadSleep.sleep(3);
     }
 
     private String getColumnOfSeat(String code) {
