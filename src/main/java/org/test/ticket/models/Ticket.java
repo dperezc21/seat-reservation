@@ -1,19 +1,16 @@
 package org.test.ticket.models;
 
+import org.test.client.models.Client;
+
 import java.util.Date;
 
 public class Ticket {
     private String column;
     private String row;
     private Date date;
+    private Client client;
 
     public Ticket() {}
-
-    public Ticket(String column, String row, Date date) {
-        this.column = column;
-        this.row = row;
-        this.date = date;
-    }
 
     public String getColumn() {
         return column;
@@ -37,6 +34,14 @@ public class Ticket {
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public Client getClient() {
+        return client;
+    }
+
+    public void setClient(Client client) {
+        this.client = client;
     }
 
     @Override

@@ -4,6 +4,7 @@ import org.test.reservation.exceptions.SeatReservedException;
 import org.test.reservation.models.Seat;
 import org.test.reservation.useCases.SeatReservation;
 import org.test.ticket.models.Ticket;
+import org.test.utils.ColorTextFormat;
 import org.test.utils.PrintFormat;
 import org.test.utils.ThreadSleep;
 
@@ -16,16 +17,21 @@ public class GenerateTicket {
 
     public GenerateTicket() {}
 
-    public void generate() throws SeatReservedException {
-        Ticket ticket = new Ticket();
-        Seat seatSelect = SeatReservation.getSeatReserved();
-        if (seatSelect == null) throw new SeatReservedException("Seat Null: Error to generate ticket of seat reserved");
-        ticket.setDate(new Date());
-        ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
-        ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
-        ticketList.addTicket(ticket);
-        printFormat.print(ticket);
-        ThreadSleep.sleep(3);
+    public void generate() {
+        try {
+            Ticket ticket = new Ticket();
+            Seat seatSelect = SeatReservation.getSeatReserved();
+            if (seatSelect == null) throw new SeatReservedException("Seat Null: Error to generate ticket of seat reserved");
+            ticket.setDate(new Date());
+            ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
+            ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
+            ticketList.addTicket(ticket);
+            printFormat.print(ticket);
+            ThreadSleep.sleep(3);
+        } catch (SeatReservedException e) {
+            System.out.println(ColorTextFormat.redColor(e.getMessage()));
+        }
+
     }
 
     private String getColumnOfSeat(String code) {

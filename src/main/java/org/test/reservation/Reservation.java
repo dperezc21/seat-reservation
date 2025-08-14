@@ -1,6 +1,6 @@
 package org.test.reservation;
 
-import org.test.reservation.exceptions.SeatReservedException;
+import org.test.client.useCases.RequestClientInfo;
 import org.test.reservation.interfaces.Menu;
 import org.test.reservation.models.Seat;
 import org.test.reservation.models.SeatState;
@@ -22,6 +22,8 @@ public class Reservation {
     private final SeatReservation reservation = new SeatReservation();
     private final CancelReservation cancelReservation = new CancelReservation();
     private final PrintTicketList printTicketList = new PrintTicketList();
+    private final Menu pickUpClient = new RequestClientInfo();
+    GenerateTicket generateTicket = new GenerateTicket();
     private String[][] matrix;
 
     public Reservation() {
@@ -31,16 +33,12 @@ public class Reservation {
         SeatsList.buildSeatsReservation(SeatState.FREE, numberRows, numberColumns);
     }
 
-    public void reserve() throws SeatReservedException {
+    public void reserve() {
         System.out.println();
         menuReservation.show();
-        GenerateTicket generateTicket = new GenerateTicket();
         int optionSelected = scanner.nextInt();
         while (optionSelected != MenuReservationOptions.ZERO.getNumber()) {
-            if(optionSelected == MenuReservationOptions.ONE.getNumber()) {
-                this.optionReserve();
-                generateTicket.generate();
-            }
+            if(optionSelected == MenuReservationOptions.ONE.getNumber()) this.optionReserve();
             if(optionSelected == MenuReservationOptions.TWO.getNumber()) this.optionCancelReserve();
             if(optionSelected == MenuReservationOptions.THREE.getNumber()) this.showTicketList();
             if(optionSelected == MenuReservationOptions.FOUR.getNumber()) PrintSeatsMap.print(matrix);
@@ -56,8 +54,12 @@ public class Reservation {
     }
 
     public void optionReserve() {
+        this.pickUpClient.show();
         reservation.reserve(receiveCode());
-        this.setNewMatrix(SeatsList.getSeats());
+        if(SeatReservation.getSeatReserved() != null) {
+            generateTicket.generate();
+            this.setNewMatrix(SeatsList.getSeats());
+        }
     }
 
     public void optionCancelReserve() {
