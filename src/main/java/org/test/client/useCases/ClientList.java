@@ -21,8 +21,4 @@ public class ClientList {
     public Client getClientById(String id) {
         return clients.stream().filter(client1 -> Objects.equals(client1.getId(), id)).findFirst().orElse(null);
     }
-
-    public static List<Client> getClients() {
-        return clients;
-    }
 }

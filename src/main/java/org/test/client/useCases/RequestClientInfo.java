@@ -10,12 +10,12 @@ import java.util.Scanner;
 
 public class RequestClientInfo implements Menu {
 
-    ClientList clientList = new ClientList();
-    Scanner scanner = ScannerSingleton.getInstance().getScanner();
-    Client infoClient = null;
+    private final ClientList clientList = new ClientList();
+    private final Scanner scanner = ScannerSingleton.getInstance().getScanner();
+    private static Client infoClient = null;
 
     private void menu() {
-        this.infoClient = new Client();
+        infoClient = new Client();
         System.out.print(ColorTextFormat.greenColor("Client Info (yes/no): "));
         String option = scanner.next();
         if(option.equals("no")) return;
@@ -39,6 +39,9 @@ public class RequestClientInfo implements Menu {
         if(infoClient.getId() != null) this.clientList.add(infoClient);
     }
 
+    public static Client getInfoClient() {
+        return infoClient;
+    }
 
     @Override
     public void show() {

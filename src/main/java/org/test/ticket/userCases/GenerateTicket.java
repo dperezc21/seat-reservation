@@ -1,5 +1,6 @@
 package org.test.ticket.userCases;
 
+import org.test.client.useCases.RequestClientInfo;
 import org.test.reservation.exceptions.SeatReservedException;
 import org.test.reservation.models.Seat;
 import org.test.reservation.useCases.SeatReservation;
@@ -25,6 +26,7 @@ public class GenerateTicket {
             ticket.setDate(new Date());
             ticket.setColumn(this.getColumnOfSeat(seatSelect.getIdentifier()));
             ticket.setRow(this.getRowOfSeat(seatSelect.getIdentifier()));
+            ticket.setClient(RequestClientInfo.getInfoClient());
             ticketList.addTicket(ticket);
             printFormat.print(ticket);
             ThreadSleep.sleep(3);
